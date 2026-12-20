@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAKEPROFF</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif;padding:22px}
+h1{text-align:center;color:#38bdf8}
+p{text-align:center;color:#94a3b8}
+label{display:block;margin:18px 0 7px}
+input,select{width:100%;padding:15px;font-size:18px;border:1px solid #475569;border-radius:10px;background:#1e293b;color:white}
+button{width:100%;padding:16px;margin-top:18px;border:0;border-radius:10px;background:#0284c7;color:white;font-size:17px;font-weight:bold}
+.result{margin-top:22px;background:#1e293b;padding:18px;border-radius:12px}
+.tp{color:#4ade80}
+.sl{color:#fb7185}
+small{color:#94a3b8}
+</style>
+</head>
+<body>
+<h1>📈 TAKEPROFF</h1>
+<p>Kalkulator Take Profit / Stop Loss</p>
+
+<label>Cena zakupu</label>
+<input id="price" inputmode="decimal" placeholder="np. 0,17">
+
+<label>Take Profit (%)</label>
+<input id="tp" inputmode="decimal" value="5">
+
+<label>Stop Loss (%)</label>
+<input id="sl" inputmode="decimal" value="3">
+
+<label>Pozycja</label>
+<select id="side">
+<option value="long">LONG / Kupno</option>
+<option value="short">SHORT / Sprzedaż</option>
+</select>
+
+<button onclick="calculate()">Oblicz</button>
+
+<div class="result">
+<div class="tp">Take Profit: <strong id="tpResult">—</strong></div>
+<br>
+<div class="sl">Stop Loss: <strong id="slResult">—</strong></div>
+<br>
+<small id="info">Wprowadź cenę zakupu.</small>
+</div>
+
+<button onclick="copyResult()">📋 Kopiuj wynik</button>
+
+<script>
+function number(id){
+return parseFloat(document.getElementById(id).value.replace(',','.'));
+}
+function format(n){
+return Number(n.toFixed(10)).toString();
+}
+function calculate(){
+const p=number('price'),t=number('tp'),s=number('sl');
+if(!Number.isFinite(p)||p<=0||!Number.isFinite(t)||!Number.isFinite(s)||t<0||s<0){
+document.getElementById('info').textContent='Sprawdź wprowadzone wartości.';
+return;
+}
+const dir=document.getElementById('side').value==='long'?1:-1;
+const take=p*(1+dir*t/100);
+const stop=p*(1-dir*s/100);
+if(take<=0||stop<=0){
+document.getElementById('info').textContent='Wynik musi być większy od zera.';
+return;
+}
+document.getElementById('tpResult').textContent=format(take);
+document.getElementById('slResult').textContent=format(stop);
+document.getElementById('info').textContent='TP: '+t+'% | SL: '+s+'%';
+}
+function copyResult(){
+const text='TAKEPROFF\nTake Profit: '+document.getElementById('tpResult').textContent+
+'\nStop Loss: '+document.getElementById('slResult').textContent;
+if(document.getElementById('tpResult').textContent==='—')return;
+const area=document.createElement('textarea');
+area.value=text;
+document.body.appendChild(area);
+area.select();
+const ok=document.execCommand('copy');
+document.body.removeChild(area);
+alert(ok?'Wynik skopiowany!':'Nie udało się skopiować.');
+}
+</script>
+</body>
+</html>
