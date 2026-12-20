@@ -1,168 +1,82 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>TAKEPROFF</title>
 <style>
 *{box-sizing:border-box}
-body{
-  background:#121212;
-  color:#fff;
-  font-family:Arial,sans-serif;
-  margin:0;
-  padding:10px 12px 20px;
-}
-header{
-  text-align:center;
-  padding:5px 0 10px;
-  border-bottom:1px solid #333;
-}
-h1{
-  font-size:25px;
-  letter-spacing:1px;
-  margin:0;
-}
-.subtitle{
-  margin-top:5px;
-  font-size:10px;
-  letter-spacing:3px;
-  color:#aaa;
-}
-label{
-  display:block;
-  margin:12px 0 7px;
-  font-size:13px;
-  color:#bbb;
-}
-input,select{
-  width:100%;
-  min-width:0;
-  background:#202020;
-  color:#fff;
-  border:1px solid #666;
-  border-radius:14px;
-  padding:11px 12px;
-  font-size:18px;
-  outline:none;
-}
-input:focus{border-color:#aaa}
-.columns,.results{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:9px;
-}
-.tp{color:#39b66a}
-.sl{color:#ef454e}
-.presets{
-  display:flex;
-  gap:5px;
-  margin-top:10px;
-}
-button{cursor:pointer}
-.presets button{
-  flex:1;
-  background:#222;
-  border:1px solid #666;
-  color:#ddd;
-  border-radius:20px;
-  padding:7px 0;
-  font-size:12px;
-}
-.card{
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  min-height:145px;
-  padding:11px;
-  margin-top:13px;
-  border-radius:14px;
-}
-.tpCard{border:1px solid #39b66a}
-.slCard{border:1px solid #ef454e}
-.card h2{
-  font-size:12px;
-  margin:0 0 10px;
-}
-.price{
-  background:transparent;
-  font-size:clamp(14px,4vw,23px);
-  font-weight:bold;
-  padding:7px;
-  margin-bottom:12px;
-}
-.tpCard .price{
-  color:#39b66a;
-  border-color:#39b66a;
-}
-.slCard .price{
-  color:#ef454e;
-  border-color:#ef454e;
-}
-.copy{
-  width:100%;
-  margin-top:auto;
-  padding:9px 3px;
-  border:1px solid;
-  border-radius:24px;
-  background:transparent;
-  font-size:12px;
-  font-weight:bold;
-}
-.tpCard .copy{
-  color:#39b66a;
-  border-color:#39b66a;
-}
-.slCard .copy{
-  color:#ef454e;
-  border-color:#ef454e;
-}
-.clear{
-  width:100%;
-  margin-top:12px;
-  padding:10px;
-  background:#222;
-  border:1px solid #666;
-  color:#ddd;
-  border-radius:24px;
-  font-size:17px;
-}
-#message{
-  text-align:center;
-  color:#aaa;
-  margin:9px 0;
-  font-size:14px;
+html,body{margin:0;width:100%;min-height:100%;background:#111;color:#eee;font-family:Arial,sans-serif}
+body{overflow-x:hidden}
+.app{width:100%;max-width:520px;margin:auto;padding:10px 14px 14px}
+header{text-align:center;border-bottom:1px solid #333;padding:2px 0 9px}
+h1{font-size:clamp(22px,6vw,29px);margin:0;letter-spacing:1px}
+.subtitle{font-size:10px;letter-spacing:2px;color:#999;margin-top:4px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.field{min-width:0}
+label{display:block;color:#bbb;font-size:12px;margin:0 0 5px}
+input,select{width:100%;min-width:0;background:#202020;border:1px solid #555;border-radius:12px;color:#fff;font-size:18px;padding:9px 10px;outline:none}
+input:focus,select:focus{border-color:#aaa}
+.tp{color:#27c66b}
+.sl{color:#f05262}
+.presets{display:flex;gap:4px;margin-top:5px}
+.presets button{flex:1;min-width:0;padding:5px 0;background:#242424;color:#ddd;border:1px solid #555;border-radius:16px;font-size:11px}
+.position{margin-top:9px}
+.position select{font-size:14px;padding:8px}
+.results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.card{min-width:0;border:1px solid;border-radius:14px;padding:9px;display:flex;flex-direction:column;gap:5px}
+.tpCard{border-color:#258d50}
+.slCard{border-color:#a83c49}
+.card h2{font-size:12px;margin:0;white-space:nowrap}
+.price{font-size:clamp(15px,4vw,21px);font-weight:bold;overflow-wrap:anywhere;line-height:1.15}
+.detail{font-size:11px;color:#bbb;line-height:1.3}
+.pnl{font-size:13px;font-weight:bold}
+.copy{width:100%;border:1px solid;border-radius:15px;background:transparent;padding:7px 3px;font-size:12px;font-weight:bold;margin-top:auto}
+.tpCard .copy{color:#27c66b;border-color:#27c66b}
+.slCard .copy{color:#f05262;border-color:#f05262}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.rr{font-size:12px;color:#ccc}
+.clear{background:#242424;color:#ddd;border:1px solid #555;border-radius:15px;padding:8px 13px;font-size:12px}
+#message{text-align:center;color:#aaa;font-size:11px;min-height:14px;margin-top:6px}
+@media(max-height:750px){
+.app{padding-top:5px}
+header{padding-bottom:5px}
+.fields{margin-top:7px;gap:7px}
+input{padding:7px;font-size:16px}
+.results{margin-top:7px}
+.card{padding:7px;gap:3px}
+.position{margin-top:6px}
 }
 </style>
 </head>
 <body>
-
+<main class="app">
 <header>
 <h1>TAKEPROFF</h1>
 <div class="subtitle">TRADING CALCULATOR</div>
 </header>
 
-<label for="price">Cena zakupu (USDT)</label>
-<input id="price" type="text" inputmode="decimal"
-placeholder="np. 0.0543" oninput="calculate()">
-
-<div class="columns">
-<div>
-<label class="tp">Take Profit (%)</label>
-<input id="tp" type="text" inputmode="decimal"
-value="15" oninput="calculate()">
+<div class="fields">
+<div class="field">
+<label for="price">Cena zakupu</label>
+<input id="price" type="text" inputmode="decimal" placeholder="0.01333" oninput="calculate()">
+</div>
+<div class="field">
+<label for="amount">Kwota (USDT)</label>
+<input id="amount" type="text" inputmode="decimal" placeholder="100" oninput="calculate()">
+</div>
+<div class="field">
+<label class="tp" for="tp">Take Profit (%)</label>
+<input id="tp" type="text" inputmode="decimal" value="15" oninput="calculate()">
 <div class="presets">
 <button onclick="setPercent('tp',3)">3%</button>
 <button onclick="setPercent('tp',5)">5%</button>
 <button onclick="setPercent('tp',10)">10%</button>
 </div>
 </div>
-
-<div>
-<label class="sl">Stop Loss (%)</label>
-<input id="sl" type="text" inputmode="decimal"
-value="5" oninput="calculate()">
+<div class="field">
+<label class="sl" for="sl">Stop Loss (%)</label>
+<input id="sl" type="text" inputmode="decimal" value="5" oninput="calculate()">
 <div class="presets">
 <button onclick="setPercent('sl',1)">1%</button>
 <button onclick="setPercent('sl',2)">2%</button>
@@ -171,167 +85,122 @@ value="5" oninput="calculate()">
 </div>
 </div>
 
-<label for="side">Pozycja</label>
+<div class="position">
 <select id="side" onchange="calculate()">
 <option value="long">LONG / Kupno</option>
 <option value="short">SHORT / Sprzedaż</option>
 </select>
+</div>
 
 <div class="results">
-<div class="card tpCard">
-<h2 class="tp" id="tpTitle">↗ TAKE PROFIT +15%</h2>
-<input class="price tp" id="tpResult" type="text"
-inputmode="decimal" placeholder="—"
-oninput="reverseCalculate('tp')">
-<button class="copy" onclick="copyValue('tpResult')">
-COPY TP
-</button>
+<section class="card tpCard">
+<h2 class="tp">↗ TAKE PROFIT</h2>
+<div class="price tp" id="tpPrice">—</div>
+<div class="detail">Wartość: <span id="tpTotal">—</span></div>
+<div class="pnl tp" id="tpProfit">—</div>
+<button class="copy" onclick="copyValue('tpPrice')">COPY TP</button>
+</section>
+<section class="card slCard">
+<h2 class="sl">↘ STOP LOSS</h2>
+<div class="price sl" id="slPrice">—</div>
+<div class="detail">Wartość: <span id="slTotal">—</span></div>
+<div class="pnl sl" id="slProfit">—</div>
+<button class="copy" onclick="copyValue('slPrice')">COPY SL</button>
+</section>
 </div>
 
-<div class="card slCard">
-<h2 class="sl" id="slTitle">↘ STOP LOSS −5%</h2>
-<input class="price sl" id="slResult" type="text"
-inputmode="decimal" placeholder="—"
-oninput="reverseCalculate('sl')">
-<button class="copy" onclick="copyValue('slResult')">
-COPY SL
-</button>
+<div class="footer">
+<div class="rr" id="rr">Risk/Reward: —</div>
+<button class="clear" onclick="clearAll()">↻ Wyczyść</button>
 </div>
-</div>
-
-<button class="clear" onclick="clearAll()">
-↻ Wyczyść
-</button>
-
-<div id="message">Wprowadź cenę zakupu.</div>
+<div id="message">Wprowadź cenę i kwotę</div>
+</main>
 
 <script>
-function el(id){
-  return document.getElementById(id);
+function num(id){
+ const raw=document.getElementById(id).value.trim().replace(',','.');
+ if(!raw)return NaN;
+ return Number(raw);
 }
-
-function parseNumber(id){
-  const value=el(id).value.trim().replace(',','.');
-  return value ? Number(value) : NaN;
-}
-
 function format(n){
-  return Number.isFinite(n)
-    ? Number(n.toFixed(12)).toString()
-    : '';
+ if(!Number.isFinite(n))return '—';
+ return Number(n.toFixed(10)).toString();
 }
-
-function percentFormat(n){
-  return Number.isFinite(n)
-    ? Number(n.toFixed(4)).toString()
-    : '';
+function money(n){
+ return Number.isFinite(n)?n.toFixed(2)+' USDT':'—';
 }
-
-function signed(n){
-  if(!Number.isFinite(n))return '—';
-  return (n>=0?'+':'')+percentFormat(n);
-}
-
 function setPercent(id,value){
-  el(id).value=value;
-  calculate();
+ document.getElementById(id).value=value;
+ calculate();
 }
-
-function reverseCalculate(type){
-  const price=parseNumber('price');
-  const target=parseNumber(type+'Result');
-  const direction=el('side').value==='long'?1:-1;
-
-  if(!Number.isFinite(price)||price<=0||
-     !Number.isFinite(target)||target<=0){
-    el(type).value='';
-    calculate(type);
-    return;
-  }
-
-  let percent=(target/price-1)*100*direction;
-
-  if(type==='sl')percent=-percent;
-
-  el(type).value=format(percent);
-  calculate(type);
+function calculate(){
+ const price=num('price');
+ const amount=num('amount');
+ const tp=num('tp');
+ const sl=num('sl');
+ const side=document.getElementById('side').value;
+ const valid=[price,amount,tp,sl].every(Number.isFinite)
+ &&price>0&&amount>0&&tp>=0&&sl>=0;
+ if(!valid){
+  ['tpPrice','slPrice','tpTotal','slTotal','tpProfit','slProfit'].forEach(id=>{
+   document.getElementById(id).textContent='—';
+  });
+  document.getElementById('rr').textContent='Risk/Reward: —';
+  document.getElementById('message').textContent='Wprowadź poprawne wartości';
+  return;
+ }
+ const direction=side==='long'?1:-1;
+ const target=price*(1+direction*tp/100);
+ const stop=price*(1-direction*sl/100);
+ if(target<=0||stop<=0){
+  document.getElementById('message').textContent='Cena docelowa musi być większa od zera';
+  ['tpPrice','slPrice','tpTotal','slTotal','tpProfit','slProfit'].forEach(id=>{
+   document.getElementById(id).textContent='—';
+  });
+  document.getElementById('rr').textContent='Risk/Reward: —';
+  return;
+ }
+ const quantity=amount/price;
+ const gain=quantity*Math.abs(target-price);
+ const loss=quantity*Math.abs(stop-price);
+ document.getElementById('tpPrice').textContent=format(target);
+ document.getElementById('slPrice').textContent=format(stop);
+ document.getElementById('tpTotal').textContent=money(amount+gain);
+ document.getElementById('slTotal').textContent=money(amount-loss);
+ document.getElementById('tpProfit').textContent='+'+money(gain);
+ document.getElementById('slProfit').textContent='−'+money(loss);
+ document.getElementById('rr').textContent='Risk/Reward: '+(sl>0?'1 : '+format(tp/sl):'—');
+ document.getElementById('message').textContent='Bez opłat i poślizgu cenowego';
 }
-
-function calculate(edited){
-  const price=parseNumber('price');
-  const tp=parseNumber('tp');
-  const sl=parseNumber('sl');
-  const direction=el('side').value==='long'?1:-1;
-
-  el('tpTitle').textContent=
-    '↗ TAKE PROFIT '+signed(tp)+'%';
-
-  el('slTitle').textContent=
-    '↘ STOP LOSS '+signed(-sl)+'%';
-
-  if(!Number.isFinite(price)||price<=0){
-    if(edited!=='tp')el('tpResult').value='';
-    if(edited!=='sl')el('slResult').value='';
-    el('message').textContent='Wprowadź cenę zakupu.';
-    return;
-  }
-
-  const take=price*(1+direction*tp/100);
-  const stop=price*(1-direction*sl/100);
-
-  if(edited!=='tp'){
-    el('tpResult').value=
-      Number.isFinite(take)&&take>0?format(take):'';
-  }
-
-  if(edited!=='sl'){
-    el('slResult').value=
-      Number.isFinite(stop)&&stop>0?format(stop):'';
-  }
-
-  el('message').textContent=
-    Number.isFinite(take)&&Number.isFinite(stop)
-    &&take>0&&stop>0
-    ?'Wyniki obliczone'
-    :'Wprowadź poprawne wartości.';
-}
-
 async function copyValue(id){
-  const value=el(id).value.trim().replace(',','.');
-
-  if(!value||!Number.isFinite(Number(value))
-     ||Number(value)<=0)return;
-
-  try{
-    if(navigator.clipboard&&window.isSecureContext){
-      await navigator.clipboard.writeText(value);
-    }else{
-      const area=document.createElement('textarea');
-      area.value=value;
-      area.style.position='fixed';
-      area.style.opacity='0';
-      document.body.appendChild(area);
-      area.focus();
-      area.select();
-      const success=document.execCommand('copy');
-      document.body.removeChild(area);
-      if(!success)throw Error('copy failed');
-    }
-
-    el('message').textContent='Skopiowano: '+value;
-  }catch(e){
-    el('message').textContent='Nie udało się skopiować.';
+ const value=document.getElementById(id).textContent;
+ if(value==='—')return;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(value);
+  }else{
+   const el=document.createElement('textarea');
+   el.value=value;
+   el.style.position='fixed';
+   el.style.opacity='0';
+   document.body.appendChild(el);
+   el.select();
+   if(!document.execCommand('copy'))throw Error('copy failed');
+   el.remove();
   }
+  document.getElementById('message').textContent='Skopiowano: '+value;
+ }catch(e){
+  document.getElementById('message').textContent='Nie udało się skopiować';
+ }
 }
-
 function clearAll(){
-  el('price').value='';
-  el('tp').value='15';
-  el('sl').value='5';
-  el('side').value='long';
-  calculate();
+ document.getElementById('price').value='';
+ document.getElementById('amount').value='';
+ document.getElementById('tp').value='15';
+ document.getElementById('sl').value='5';
+ document.getElementById('side').value='long';
+ calculate();
 }
-
 calculate();
 </script>
 </body>
