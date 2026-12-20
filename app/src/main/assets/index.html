@@ -47,6 +47,83 @@ input{padding:7px;font-size:16px}
 .card{padding:7px;gap:3px}
 .position{margin-top:6px}
 }
+
+
+/* Full-screen layout */
+html, body {
+  min-height: 100%;
+}
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 520px;
+  padding: 48px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+header {
+  padding: 8px 0 16px;
+}
+
+.fields {
+  row-gap: 16px;
+}
+
+input {
+  padding: 15px 12px;
+  font-size: 20px;
+}
+
+.position select {
+  padding: 14px;
+  font-size: 17px;
+}
+
+.card {
+  padding: 16px 12px;
+  gap: 12px;
+}
+
+.card h2 {
+  font-size: 14px;
+}
+
+.price {
+  font-size: 24px;
+}
+
+.detail {
+  font-size: 13px;
+}
+
+.pnl {
+  font-size: 16px;
+}
+
+.copy {
+  padding: 13px 5px;
+  font-size: 14px;
+}
+
+.footer {
+  margin-top: 12px;
+}
+
+@media (max-height: 750px) {
+  .app {
+    padding-top: 42px;
+  }
+  input {
+    padding: 9px;
+  }
+  .card {
+    padding: 9px;
+    gap: 5px;
+  }
+}
 </style>
 </head>
 <body>
