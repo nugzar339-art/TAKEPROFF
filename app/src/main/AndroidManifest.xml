@@ -3,6 +3,7 @@
 
     <application
         android:label="TAKEPROFF"
+        android:icon="@drawable/takeproff_icon"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false">
 
