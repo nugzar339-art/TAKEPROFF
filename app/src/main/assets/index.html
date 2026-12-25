@@ -1,312 +1,386 @@
+
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TAKEPROFF</title>
 <style>
 *{box-sizing:border-box}
-html,body{
- margin:0;width:100%;min-height:100%;
- background:#111;color:#eee;font-family:Arial,sans-serif
+:root{color-scheme:dark}
+body{
+margin:0;background:#0b1019;color:#edf2f7;
+font-family:Arial,sans-serif;
 }
-body{overflow-x:hidden}
 .app{
- width:100%;max-width:520px;
- min-height:100vh;min-height:100dvh;
- margin:auto;
- padding:45px 14px 18px;
- display:flex;flex-direction:column;
- justify-content:space-between;
- gap:12px
+max-width:540px;margin:auto;
+min-height:100dvh;
+padding:max(42px,env(safe-area-inset-top)) 14px 20px;
 }
-header{text-align:center;border-bottom:1px solid #333;padding:5px 0 15px}
-h1{font-size:clamp(23px,6vw,30px);margin:0;letter-spacing:1px}
-.subtitle{font-size:10px;letter-spacing:3px;color:#999;margin-top:8px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px 9px}
-.field{min-width:0}
-label{display:block;color:#bbb;font-size:12px;margin-bottom:7px}
-input,select{
- width:100%;min-width:0;background:#202020;
- border:1px solid #555;border-radius:12px;
- color:#fff;font-size:19px;padding:13px 11px;outline:none
+header{text-align:center;margin-bottom:16px}
+h1{font-size:27px;margin:0;letter-spacing:2px}
+.green{color:#34d399}
+.red{color:#fb7185}
+.sub{color:#94a3b8;font-size:11px;margin-top:6px}
+nav,.grid,.presets{
+display:grid;grid-template-columns:1fr 1fr;gap:8px;
 }
-input:focus{border-color:#aaa}
-.tp{color:#27c66b}
-.sl{color:#f05262}
-.presets{display:flex;gap:4px;margin-top:7px}
-.presets button{
- flex:1;min-width:0;padding:7px 0;
- background:#242424;color:#ddd;
- border:1px solid #555;border-radius:20px;font-size:11px
+nav{margin-bottom:14px}
+button,input,select{
+font:inherit;border:1px solid #334155;
+border-radius:10px;color:#edf2f7;
+background:#172131;padding:10px;width:100%;
+min-width:0;
 }
-.position select{font-size:16px;padding:13px}
-.results{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
- gap:8px
+button{cursor:pointer;font-size:13px}
+button.active{background:#164e3c;border-color:#34d399}
+label{display:block;color:#a6b3c5;font-size:11px;margin-bottom:5px}
+.field{min-width:0;margin-bottom:10px}
+input{font-size:17px}
+input:focus{outline:1px solid #34d399}
+.panel{
+background:#131c2a;border:1px solid #253246;
+border-radius:14px;padding:12px;margin-bottom:10px;
 }
-.card{
- min-width:0;border:1px solid;border-radius:14px;
- padding:12px;display:flex;flex-direction:column;gap:9px
+.panel h2{font-size:13px;margin:0 0 12px}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tp{border-color:#276749}
+.sl{border-color:#803b48}
+.tp input{color:#34d399}
+.sl input{color:#fb7185}
+.value{font-size:19px;font-weight:bold;overflow-wrap:anywhere}
+.detail{font-size:12px;color:#a6b3c5;margin:8px 0}
+.presets{grid-template-columns:repeat(3,1fr);margin:5px 0 10px}
+.presets button{padding:7px 0;font-size:11px}
+.copy{margin-top:8px}
+.metrics{
+display:grid;grid-template-columns:1fr 1fr;gap:10px;
 }
-.tpCard{border-color:#258d50}
-.slCard{border-color:#a83c49}
-.card h2{font-size:13px;margin:0}
-.priceInput{
- font-size:clamp(16px,4.2vw,23px);
- font-weight:bold;padding:10px 7px;
- background:#191919
-}
-.tpCard .priceInput{color:#27c66b;border-color:#258d50}
-.slCard .priceInput{color:#f05262;border-color:#a83c49}
-.detail{font-size:11px;color:#bbb;line-height:1.4}
-.pnl{font-size:14px;font-weight:bold}
-.copy{
- width:100%;border:1px solid;border-radius:18px;
- background:transparent;padding:11px 3px;
- font-size:13px;font-weight:bold;margin-top:auto
-}
-.tpCard .copy{color:#27c66b;border-color:#27c66b}
-.slCard .copy{color:#f05262;border-color:#f05262}
-.footer{
- display:flex;align-items:center;
- justify-content:space-between;gap:8px
-}
-.rr{font-size:12px;color:#ccc}
-.clear{
- background:#242424;color:#ddd;border:1px solid #555;
- border-radius:20px;padding:10px 13px;font-size:12px
-}
-#message{text-align:center;color:#aaa;font-size:11px;min-height:14px}
-@media(max-height:700px){
- .app{padding-top:38px;gap:7px}
- header{padding-bottom:7px}
- .fields{gap:8px}
- input{padding:8px;font-size:16px}
- .presets button{padding:5px 0}
- .position select{padding:8px}
- .card{padding:8px;gap:5px}
- .priceInput{padding:7px 5px}
- .copy{padding:7px 3px}
-}
+.metric{background:#0b1019;padding:10px;border-radius:9px}
+.metric small{display:block;color:#94a3b8;font-size:10px;margin-bottom:5px}
+.metric strong{font-size:16px;overflow-wrap:anywhere}
+.hidden{display:none}
+#message{font-size:12px;color:#fbbf24;min-height:18px;text-align:center}
+footer{text-align:center;color:#64748b;font-size:10px;line-height:1.5}
 </style>
 </head>
 <body>
-<main class="app">
+<div class="app">
 <header>
-<h1>TAKEPROFF</h1>
-<div class="subtitle">TRADING CALCULATOR</div>
+<h1>TAKE<span class="green">PROFF</span></h1>
+<div class="sub">SMART TRADING CALCULATOR • 2.0</div>
 </header>
 
-<div class="fields">
-<div class="field">
-<label for="price">Cena zakupu</label>
-<input id="price" type="text" inputmode="decimal"
- placeholder="0.01333" oninput="calculateFromPercent()">
-</div>
-<div class="field">
-<label for="amount">Kwota (USDT)</label>
-<input id="amount" type="text" inputmode="decimal"
- placeholder="100" oninput="calculateFromPercent()">
-</div>
-<div class="field">
-<label class="tp" for="tp">Take Profit (%)</label>
-<input id="tp" type="text" inputmode="decimal"
- value="15" oninput="calculateFromPercent()">
-<div class="presets">
-<button onclick="setPercent('tp',3)">3%</button>
-<button onclick="setPercent('tp',5)">5%</button>
-<button onclick="setPercent('tp',10)">10%</button>
-</div>
-</div>
-<div class="field">
-<label class="sl" for="sl">Stop Loss (%)</label>
-<input id="sl" type="text" inputmode="decimal"
- value="5" oninput="calculateFromPercent()">
-<div class="presets">
-<button onclick="setPercent('sl',1)">1%</button>
-<button onclick="setPercent('sl',2)">2%</button>
-<button onclick="setPercent('sl',3)">3%</button>
-</div>
-</div>
-</div>
+<nav>
+<button id="tradeTab" class="active" onclick="tab('trade')">Calculator</button>
+<button id="lockTab" onclick="tab('lock')">Profit Lock</button>
+</nav>
 
-<div class="position">
-<select id="side" onchange="calculateFromPercent()">
-<option value="long">LONG / Kupno</option>
-<option value="short">SHORT / Sprzedaż</option>
+<section id="trade">
+<div class="panel">
+<div class="grid">
+<div class="field">
+<label>Position</label>
+<select id="side">
+<option value="1">LONG</option>
+<option value="-1">SHORT</option>
 </select>
+</div>
+<div class="field">
+<label>Fee per side (%)</label>
+<input id="fee" inputmode="decimal" value="0.1">
+</div>
+<div class="field">
+<label>Entry price</label>
+<input id="entry" inputmode="decimal" placeholder="0.0000">
+</div>
+<div class="field">
+<label>Position value (USDT)</label>
+<input id="amount" inputmode="decimal" placeholder="100">
+</div>
+</div>
 </div>
 
 <div class="results">
-<section class="card tpCard">
-<h2 class="tp">↗ TAKE PROFIT</h2>
-<label for="tpPrice">Cena sprzedaży (TP)</label>
-<input class="priceInput" id="tpPrice"
- type="text" inputmode="decimal"
- placeholder="Cena TP"
- oninput="calculateFromPrice('tp')">
-<div class="detail">Wartość: <span id="tpTotal">—</span></div>
-<div class="pnl tp" id="tpProfit">—</div>
-<button class="copy" onclick="copyValue('tpPrice')">COPY TP</button>
-</section>
-
-<section class="card slCard">
-<h2 class="sl">↘ STOP LOSS</h2>
-<label for="slPrice">Cena Stop Loss</label>
-<input class="priceInput" id="slPrice"
- type="text" inputmode="decimal"
- placeholder="Cena SL"
- oninput="calculateFromPrice('sl')">
-<div class="detail">Wartość: <span id="slTotal">—</span></div>
-<div class="pnl sl" id="slProfit">—</div>
-<button class="copy" onclick="copyValue('slPrice')">COPY SL</button>
-</section>
+<div class="panel tp">
+<h2 class="green">TAKE PROFIT</h2>
+<label>Price change (%)</label>
+<input id="tpPct" inputmode="decimal" value="5">
+<div class="presets">
+<button onclick="preset('tp',3)">3%</button>
+<button onclick="preset('tp',5)">5%</button>
+<button onclick="preset('tp',10)">10%</button>
+</div>
+<label>Target price</label>
+<input id="tpPrice" inputmode="decimal" placeholder="0.0000">
+<div class="detail">Net profit</div>
+<div id="tpNet" class="value green">--</div>
+<div id="tpTotal" class="detail">-- USDT</div>
+<button class="copy" onclick="copyField('tpPrice')">COPY TP</button>
 </div>
 
-<div class="footer">
-<div class="rr" id="rr">Risk/Reward: —</div>
-<button class="clear" onclick="clearAll()">↻ Wyczyść</button>
+<div class="panel sl">
+<h2 class="red">STOP LOSS</h2>
+<label>Price change (%)</label>
+<input id="slPct" inputmode="decimal" value="2">
+<div class="presets">
+<button onclick="preset('sl',1)">1%</button>
+<button onclick="preset('sl',2)">2%</button>
+<button onclick="preset('sl',5)">5%</button>
 </div>
-<div id="message">Wprowadź cenę i kwotę</div>
-</main>
+<label>Stop price</label>
+<input id="slPrice" inputmode="decimal" placeholder="0.0000">
+<div class="detail">Net loss</div>
+<div id="slNet" class="value red">--</div>
+<div id="slTotal" class="detail">-- USDT</div>
+<button class="copy" onclick="copyField('slPrice')">COPY SL</button>
+</div>
+</div>
+
+<div class="panel metrics">
+<div class="metric">
+<small>NET RISK / REWARD</small>
+<strong id="rr">--</strong>
+</div>
+<div class="metric">
+<small>BREAK EVEN PRICE</small>
+<strong id="be">--</strong>
+</div>
+</div>
+
+<div class="panel">
+<h2>POSITION SIZE</h2>
+<div class="grid">
+<div class="field">
+<label>Account balance (USDT)</label>
+<input id="balance" inputmode="decimal" placeholder="1000">
+</div>
+<div class="field">
+<label>Account risk (%)</label>
+<input id="risk" inputmode="decimal" value="1">
+</div>
+</div>
+<div class="metrics">
+<div class="metric">
+<small>RISK AMOUNT</small>
+<strong id="riskCash">--</strong>
+</div>
+<div class="metric">
+<small>POSITION VALUE</small>
+<strong id="size">--</strong>
+</div>
+</div>
+</div>
+<button onclick="resetAll()">CLEAR</button>
+</section>
+
+<section id="lock" class="hidden">
+<div class="panel">
+<h2 class="green">PROFIT LOCK</h2>
+<div class="field">
+<label>Position</label>
+<select id="lockSide">
+<option value="1">LONG</option>
+<option value="-1">SHORT</option>
+</select>
+</div>
+<div class="grid">
+<div class="field">
+<label>Entry price</label>
+<input id="lockEntry" inputmode="decimal">
+</div>
+<div class="field">
+<label>Current price</label>
+<input id="current" inputmode="decimal">
+</div>
+<div class="field">
+<label>Desired net profit (%)</label>
+<input id="lockPct" inputmode="decimal" value="3">
+</div>
+<div class="field">
+<label>Fee per side (%)</label>
+<input id="lockFee" inputmode="decimal" value="0.1">
+</div>
+</div>
+<div class="metric">
+<small>CALCULATED STOP PRICE</small>
+<strong id="lockResult" class="green">--</strong>
+</div>
+<div class="detail" id="lockStatus"></div>
+<button onclick="copyLock()">COPY STOP PRICE</button>
+</div>
+<footer>Stop execution is not guaranteed. Slippage and market gaps can reduce realized profit.</footer>
+</section>
+
+<div id="message"></div>
+<footer>TAKEPROFF 2.0 • Offline calculator<br>Estimates exclude funding, slippage and liquidation.</footer>
+</div>
 
 <script>
 const $=id=>document.getElementById(id);
+const n=id=>{
+const s=$(id).value.trim().replace(',','.');
+return s===''?NaN:Number(s);
+};
+const fmt=x=>Number.isFinite(x)?
+Number(x.toPrecision(12)).toLocaleString('en-US',{
+useGrouping:false,maximumFractionDigits:20
+}):'--';
+const money=x=>Number.isFinite(x)?x.toFixed(2)+' USDT':'--';
+const signed=x=>Number.isFinite(x)?
+(x>0?'+':'')+money(x):'--';
+const out=(id,v)=>$(id).textContent=v;
+const valid=x=>Number.isFinite(x)&&x>0;
 
-function num(id){
- const raw=$(id).value.trim().replace(',','.');
- if(!raw)return NaN;
- return Number(raw);
+let tpMode='pct',slMode='pct';
+
+function tab(t){
+$('trade').classList.toggle('hidden',t!=='trade');
+$('lock').classList.toggle('hidden',t!=='lock');
+$('tradeTab').classList.toggle('active',t==='trade');
+$('lockTab').classList.toggle('active',t==='lock');
+out('message','');
 }
-function format(n){
- if(!Number.isFinite(n))return '';
- return Number(n.toPrecision(12)).toString();
+
+function preset(type,p){
+$(type+'Pct').value=p;
+if(type==='tp')tpMode='pct';
+else slMode='pct';
+calc();
 }
-function money(n){
- return Number.isFinite(n)?n.toFixed(2)+' USDT':'—';
+
+function calc(){
+const e=n('entry'),a=n('amount');
+const d=n('side'),f=n('fee')/100;
+const b=n('balance'),r=n('risk')/100;
+
+['tpNet','slNet','tpTotal','slTotal','rr','be','riskCash','size']
+.forEach(id=>out(id,'--'));
+
+if(!valid(e)||!Number.isFinite(f)||f<0||f>=1){
+if(tpMode==='pct')$('tpPrice').value='';
+if(slMode==='pct')$('slPrice').value='';
+return;
 }
-function setPercent(id,value){
- $(id).value=value;
- calculateFromPercent();
+
+let tp,sl;
+if(tpMode==='pct'){
+tp=e*(1+d*n('tpPct')/100);
+$('tpPrice').value=valid(tp)?fmt(tp):'';
+}else{
+tp=n('tpPrice');
+$('tpPct').value=valid(tp)?fmt(d*(tp/e-1)*100):'';
 }
-function clearResults(){
- ['tpTotal','slTotal','tpProfit','slProfit'].forEach(id=>{
-  $(id).textContent='—';
- });
- $('rr').textContent='Risk/Reward: —';
+if(slMode==='pct'){
+sl=e*(1-d*n('slPct')/100);
+$('slPrice').value=valid(sl)?fmt(sl):'';
+}else{
+sl=n('slPrice');
+$('slPct').value=valid(sl)?fmt(-d*(sl/e-1)*100):'';
 }
-function calculateFromPercent(){
- const price=num('price');
- const tp=num('tp');
- const sl=num('sl');
- const direction=$('side').value==='long'?1:-1;
 
- if(!(price>0)){
-  $('tpPrice').value='';
-  $('slPrice').value='';
-  calculateResults();
-  return;
- }
+const net=p=>d*(p/e-1)-f*(1+p/e);
+const tpOK=valid(tp)&&d*(tp-e)>0;
+const slOK=valid(sl)&&d*(sl-e)<0;
+const gain=tpOK?net(tp):NaN;
+const loss=slOK?-net(sl):NaN;
 
- const target=price*(1+direction*tp/100);
- const stop=price*(1-direction*sl/100);
+out('be',fmt(e*(d+f)/(d-f)));
 
- $('tpPrice').value=
-  Number.isFinite(tp)&&tp>=0&&target>0?format(target):'';
- $('slPrice').value=
-  Number.isFinite(sl)&&sl>=0&&stop>0?format(stop):'';
-
- calculateResults();
+if(valid(a)){
+if(tpOK){
+out('tpNet',signed(a*gain));
+out('tpTotal',money(a*(1+gain)));
 }
-function calculateFromPrice(which){
- const price=num('price');
- const target=num(which+'Price');
- const direction=$('side').value==='long'?1:-1;
-
- if(!(price>0)||!(target>0)){
-  $(which).value='';
-  calculateResults();
-  return;
- }
-
- let percent;
- if(which==='tp'){
-  percent=direction*(target/price-1)*100;
- }else{
-  percent=direction*(1-target/price)*100;
- }
-
- $(which).value=percent>=0?format(percent):'';
- calculateResults();
+if(slOK){
+out('slNet',signed(-a*loss));
+out('slTotal',money(a*(1-loss)));
 }
-function calculateResults(){
- const price=num('price');
- const amount=num('amount');
- const tp=num('tp');
- const sl=num('sl');
- const target=num('tpPrice');
- const stop=num('slPrice');
- const direction=$('side').value==='long'?1:-1;
-
- const valid=
-  price>0&&amount>0&&target>0&&stop>0&&
-  Number.isFinite(tp)&&Number.isFinite(sl)&&
-  tp>=0&&sl>=0&&
-  direction*(target-price)>=-1e-12&&
-  direction*(price-stop)>=-1e-12;
-
- if(!valid){
-  clearResults();
-  $('message').textContent='Sprawdź wprowadzone wartości';
-  return;
- }
-
- const gain=amount*tp/100;
- const loss=amount*sl/100;
-
- $('tpTotal').textContent=money(amount+gain);
- $('slTotal').textContent=money(amount-loss);
- $('tpProfit').textContent='+'+money(gain);
- $('slProfit').textContent='−'+money(loss);
- $('rr').textContent='Risk/Reward: '+
-  (sl>0?'1 : '+format(tp/sl):'—');
- $('message').textContent='Bez opłat i poślizgu cenowego';
 }
-async function copyValue(id){
- const value=$(id).value.trim().replace(',','.');
- if(!value)return;
- try{
-  if(navigator.clipboard&&window.isSecureContext){
-   await navigator.clipboard.writeText(value);
-  }else{
-   const el=document.createElement('textarea');
-   el.value=value;
-   el.style.position='fixed';
-   el.style.opacity='0';
-   document.body.appendChild(el);
-   el.select();
-   if(!document.execCommand('copy'))throw Error('copy failed');
-   el.remove();
-  }
-  $('message').textContent='Skopiowano: '+value;
- }catch(e){
-  $('message').textContent='Nie udało się skopiować';
- }
+if(gain>0&&loss>0)
+out('rr','1 : '+(gain/loss).toFixed(2));
+
+if(valid(b)&&valid(r)&&r<=1){
+out('riskCash',money(b*r));
+if(loss>0)out('size',money(b*r/loss));
 }
-function clearAll(){
- $('price').value='';
- $('amount').value='';
- $('tp').value='15';
- $('sl').value='5';
- $('side').value='long';
- $('tpPrice').value='';
- $('slPrice').value='';
- clearResults();
- $('message').textContent='Wprowadź cenę i kwotę';
 }
-calculateFromPercent();
+
+function lockCalc(){
+const e=n('lockEntry'),c=n('current');
+const d=n('lockSide'),p=n('lockPct')/100;
+const f=n('lockFee')/100;
+out('lockResult','--');
+out('lockStatus','');
+if(!valid(e)||!Number.isFinite(p)||p<0||
+!Number.isFinite(f)||f<0||f>=1)return;
+
+const stop=e*(d+f+p)/(d-f);
+if(!valid(stop)){
+out('lockStatus','Invalid target.');
+return;
+}
+out('lockResult',fmt(stop));
+if(!valid(c)){
+out('lockStatus','Enter current price to check feasibility.');
+}else if(d*(c-stop)<=0){
+out('lockStatus','Target profit is not yet available at current price.');
+}else{
+out('lockStatus','Calculated stop is on the valid side of current price.');
+}
+}
+
+async function copyText(v){
+if(!v||v==='--')return;
+try{
+if(!navigator.clipboard)throw Error();
+await navigator.clipboard.writeText(v);
+}catch(e){
+const el=document.createElement('textarea');
+el.value=v;
+el.style.position='fixed';
+el.style.opacity='0';
+document.body.appendChild(el);
+el.select();
+let ok=false;
+try{ok=document.execCommand('copy')}catch(e){}
+el.remove();
+if(!ok){out('message','Copy failed. Select price manually.');return;}
+}
+out('message','Copied: '+v);
+}
+
+function copyField(id){copyText($(id).value)}
+function copyLock(){copyText($('lockResult').textContent)}
+
+function resetAll(){
+['entry','amount','balance','tpPrice','slPrice'].forEach(id=>$(id).value='');
+$('side').value='1';
+$('fee').value='0.1';
+$('tpPct').value='5';
+$('slPct').value='2';
+$('risk').value='1';
+tpMode=slMode='pct';
+out('message','');
+calc();
+}
+
+['entry','amount','side','fee','balance','risk']
+.forEach(id=>$(id).addEventListener('input',calc));
+
+['tpPct','tpPrice','slPct','slPrice'].forEach(id=>{
+$(id).addEventListener('input',()=>{
+if(id.startsWith('tp'))tpMode=id.endsWith('Price')?'price':'pct';
+else slMode=id.endsWith('Price')?'price':'pct';
+calc();
+});
+});
+
+['lockEntry','current','lockPct','lockFee','lockSide']
+.forEach(id=>$(id).addEventListener('input',lockCalc));
+
+calc();
+lockCalc();
 </script>
 </body>
 </html>
-
